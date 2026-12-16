@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: NPCI_bronze
+    database: APBB_BANK
+    schema: LANDING
+    tables:
+      - name: NPCI_SETTLEMENT_WIDE
+
+models:
+  - name: NPCI_bronze
+    description: Bronze layer NPCI settlement data
