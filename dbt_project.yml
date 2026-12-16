@@ -17,8 +17,11 @@ clean-targets:
   - "dbt_packages"
 
 models:
-  dbt_project:
+  dbt_project:APBB_BANK
     +materialized: table
 
+on-run-start:
+  - "{{ log_dbt_start() }}"
+
 on-run-end:
-  - "{{ audit_error_log() }}"
+  - "{{ log_dbt_end(results) }}"

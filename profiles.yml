@@ -1,15 +1,13 @@
 default:
-  target: dev
+  target: DEV
   outputs:
     dev:
       type: snowflake
-      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
-      user: "{{ env_var('SNOWFLAKE_USER') }}"
-      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
-      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE') }}"
-      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
-      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
-      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
-      schema: "{{ env_var('SNOWFLAKE_SCHEMA') }}"
-      threads: 4
+      account: UHEQSLB-FK95296
+      user: ABABHISHEKDA344
+      role: ACCOUNTADMIN
+      database: APBB_BANK
+      warehouse: COMPUTE_WH
+      schema: LANDING
+      threads: 8
       client_session_keep_alive: False

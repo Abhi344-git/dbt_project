@@ -1,41 +1,17 @@
 {{
     config(
         materialized='incremental',
-        database='DBT_CITI_1',
-        schema='FUND_TRANSFER',
-
-        pre_hook="{{ audit_pre_hook('DBT_CITI_1', 'FUND_TRANSFER') }}",
-        post_hook="{{ audit_post_hook() }}"
+        database='APBB_BANK',
+        schema='BRONZE'
     )
 }}
 
-SELECT
-
-    VARIANT_COL:TRANSFER_ID::VARCHAR AS TRANSFER_ID,
-
-    VARIANT_COL:ACCOUNT_ID::VARCHAR AS ACCOUNT_ID,
-
-    VARIANT_COL:CUSTOMER_ID::VARCHAR AS CUSTOMER_ID,
-
-    VARIANT_COL:AMOUNT::VARCHAR AS AMOUNT,
-
-    VARIANT_COL:STATUS::VARCHAR AS STATUS,
-
-    VARIANT_COL:TRANSFER_DATE::VARCHAR AS TRANSFER_DATE,
-
-    VARIANT_COL:TRANSFER_TYPE::VARCHAR AS TRANSFER_TYPE
-
-FROM {{ source('citi_fact', 'FUND_TRANFER_PARQUE') }}
+select *
+from {{ source('NPCI_bronze', 'NPCI_SETTLEMENT_WIDE') }}
 
 {% if is_incremental() %}
-
-WHERE VARIANT_COL:TRANSFER_DATE::VARCHAR >
-(
-    SELECT COALESCE(
-        MAX(TRANSFER_DATE),
-        '1900-01-01'
-    )
-    FROM {{ this }}
+where sys_ingested_at > (
+    select coalesce(max(sys_ingested_at), '1900-01-01')
+    from {{ this }}
 )
-
 {% endif %}
