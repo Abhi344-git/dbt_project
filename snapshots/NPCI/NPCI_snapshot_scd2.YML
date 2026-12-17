@@ -1,0 +1,19 @@
+snapshots:
+  - name: npci_transaction_snapshot
+
+    relation: ref('NPCI_silver')
+
+    config:
+      database: APBB_BANK
+      schema: GOLD
+
+      unique_key: rrn
+      strategy: check
+
+      check_cols:
+        - txn_status
+        - response_code
+        - settlement_date
+        - settlement_cycle
+
+      hard_deletes: ignore

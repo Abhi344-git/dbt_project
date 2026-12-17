@@ -12,12 +12,14 @@ macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
 target-path: "target"
+
 clean-targets:
   - "target"
   - "dbt_packages"
 
 models:
-  dbt_project:APBB_BANK
+  dbt_project:
+    +database: APBB_BANK
     +materialized: table
 
 on-run-start:
